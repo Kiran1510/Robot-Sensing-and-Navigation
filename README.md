@@ -46,6 +46,7 @@ This repository contains my approach to projects involving, among several other 
   - Dead reckoning implementation for automotive applications
   - Complementary filtering and sensor fusion techniques
   - **[Lab Report (PDF)](Lab%205%20Automotive%20Dead%20Reckoning/Lab5%20Report.pdf)** - Automotive sensor fusion analysis
+  - The heading code was corrected after submission (magnetometer yaw sign, trajectory alignment) and the committed figures were regenerated; the PDF report shows the figures as originally submitted. The rewritten pipeline is in [Automotive-Dead-Reckoning](https://github.com/Kiran1510/Automotive-Dead-Reckoning).
 
 ## Technologies Used
 
