@@ -18,6 +18,7 @@ This repository contains my approach to projects involving, among several other 
   - Position accuracy evaluation and error characterization
   - Statistical analysis of stationary and moving data
   - **[Lab Report (PDF)](Lab%201%20GPS%20BU-353N/Lab%201%20Report.pdf)** - Detailed quiz responses with error analysis and visualization
+  - Revised December 2026: the report date was corrected to 2025; the original submission is in the repository history.
 
 - **Lab 2: RTK GPS**
   - Real-Time Kinematic (RTK) GPS positioning
@@ -34,7 +35,7 @@ This repository contains my approach to projects involving, among several other 
   - Allan deviation of the gyro axes (script and figure; the multi-hour input bag is not included)
   - **[Lab Report (PDF)](Lab%203%20IMU%20VectorNav%20VN100/Lab%203%20Report.pdf)** - Quiz documentation with IMU data analysis and video synchronization
   - The driver converted the gyro from deg/s to rad/s, but the VN-100 already reports rad/s. This was fixed after submission and the committed gyro figures were regenerated, so they differ from the PDF.
-  - Revised December 2026: in Question 5 of the PDF, the Y-axis K was corrected to match the Allan deviation figure and the description of how N, B and K were obtained was corrected to match `allan_from_csv.py`; the original submission is in the repository history.
+  - Revised December 2026: in Question 5 of the PDF, the Y-axis K was corrected to match the Allan deviation figure and the description of how N, B and K were obtained was corrected to match `allan_from_csv.py`, and the date was corrected to 2025; the original submission is in the repository history.
 
 - **Lab 4: IMU Odometry**
   - Dead reckoning using IMU data
@@ -43,6 +44,7 @@ This repository contains my approach to projects involving, among several other 
   - Gyroscope and accelerometer integration
   - **[Lab Report (PDF)](Lab%204%20IMU%20Odometry/Lab%204%20Report.pdf)** - Circle and square walking analysis
   - The magnetometer heading was computed with the opposite sign to the gyro heading. This was fixed after submission and the heading and trajectory figures were regenerated; the PDF shows the originals.
+  - Revised December 2026: the report date was corrected to 2025; the original submission is in the repository history.
 
 - **Lab 5: Automotive Dead Reckoning**
   - Integration of VectorNav VN-100 IMU and BU-353N GPS for vehicle navigation
