@@ -14,8 +14,8 @@ df = pd.read_csv(csv_path)
 print(f"Loaded {len(df)} rows")
 
 # Time array
-if "ros_header_t_sec" in df.columns:
-    t = df["ros_header_t_sec"].to_numpy() - df["ros_header_t_sec"].iloc[0]
+if "ros_t" in df.columns:
+    t = df["ros_t"].to_numpy() - df["ros_t"].iloc[0]
 else:
     dt = 1.0 / 40.0
     t = np.arange(len(df)) * dt
@@ -38,4 +38,4 @@ plt.tight_layout()
 outfile = outdir / "stationary_gyro_xyz.png"
 plt.savefig(outfile, dpi=200)
 plt.close()
-print("Saved {outfile}")
+print(f"Saved {outfile}")

@@ -14,12 +14,13 @@ OUT_PNG  = HERE / "gyro_rotation_deg.png"     # Output image
 df = pd.read_csv(CSV_FILE)
 
 # Time 
-if "ros_header_t_sec" in df.columns:
-    t = df["ros_header_t_sec"].to_numpy()
-elif "bag_t_sec" in df.columns:
-    t = df["bag_t_sec"].to_numpy()
+if "ros_t" in df.columns:
+    t = df["ros_t"].to_numpy()
+elif "bag_t" in df.columns:
+    t = df["bag_t"].to_numpy()
 else:
     t = np.arange(len(df)) / 40.0  # assume 40 Hz fallback if none found
+t = t - t[0]  # start time at zero
 
 # Gyro (rad/s to deg/s)
 rad2deg = 180.0 / np.pi
@@ -43,6 +44,6 @@ plt.tight_layout()
 # Save to folder
 out_path = Path(OUT_PNG)
 plt.savefig(out_path, dpi=300)
-print("Saved plot: {out_path}")
+print(f"Saved plot: {out_path}")
 
 plt.close()

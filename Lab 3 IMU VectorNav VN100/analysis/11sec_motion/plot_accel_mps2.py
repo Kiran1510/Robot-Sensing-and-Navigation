@@ -14,8 +14,8 @@ df = pd.read_csv(csv_path)
 print(f"Loaded {len(df)} rows")
 
 # Extract time
-if "ros_header_t_sec" in df.columns:
-    t = df["ros_header_t_sec"].to_numpy()
+if "ros_t" in df.columns:
+    t = df["ros_t"].to_numpy()
     t = t - t[0]  # start time at zero
 else:
     # 40Hz sampling
@@ -46,4 +46,4 @@ out_png.parent.mkdir(parents=True, exist_ok=True)
 plt.savefig(out_png, dpi=200)
 plt.close()
 
-print("Saved plot to: {out_png}")
+print(f"Saved plot to: {out_png}")

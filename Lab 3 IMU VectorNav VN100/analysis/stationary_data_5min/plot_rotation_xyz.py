@@ -18,6 +18,7 @@ elif 'ros_t' in df.columns:
     t = df['ros_t'].to_numpy(dtype=float)
 else:
     t = np.arange(len(df), dtype=float) * (1.0/40.0)
+t = t - t[0]  # start time at zero
 
 # Parse Yaw, Pitch, Roll (deg) from $VNYMR line in 'raw' column
 # Format: $VNYMR, Yaw,Pitch,Roll, MagX,MagY,MagZ, AccX,AccY,AccZ, GyroX,GyroY,GyroZ*CS
