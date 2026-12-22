@@ -87,9 +87,9 @@ def query_imu_rate(ser: serial.Serial, logger) -> int | None:
                         logger.info(f"[VN] Reported async rate (reg 07): {rate} Hz")
                         return int(round(rate))
                 except Exception:
-                    logger.warn(f"[VN] Could not parse rate from: {line}")
+                    logger.warning(f"[VN] Could not parse rate from: {line}")
                     return None
-        logger.warn("[VN] No readable response to VNRRG,07")
+        logger.warning("[VN] No readable response to VNRRG,07")
         return None
     finally:
         ser.timeout = old_to
@@ -134,7 +134,7 @@ class IMUDriver(Node):
             try:
                 raw = self.ser.readline().decode('utf-8', errors='ignore').strip()
             except Exception as e:
-                self.get_logger().warn(f"serial read error: {e}")
+                self.get_logger().warning(f"serial read error: {e}")
                 continue
             if not raw:
                 continue
@@ -189,7 +189,7 @@ class IMUDriver(Node):
                 self.pub.publish(self.msg)
 
             except Exception as e:
-                self.get_logger().warn(f"parse/publish error: {e}")
+                self.get_logger().warning(f"parse/publish error: {e}")
                 continue
 
     def destroy_node(self):
