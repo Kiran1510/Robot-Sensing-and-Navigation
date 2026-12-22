@@ -77,13 +77,33 @@ Each lab folder contains:
 
 ### Prerequisites
 
-- ROS2 (Jazzy)
+- ROS2 (Jazzy), for the drivers only
 - Python 3.x
-- Required Python packages: numpy, matplotlib, pandas
+- Python packages for the analysis scripts: numpy, pandas, scipy, matplotlib, utm, mcap-ros2-support (reads the Lab 1 and 2 bags), rosbags (Lab 5 `quaternion_data.py`)
 
 ### Running the Code
 
-Each lab folder contains its own scripts and launch files. Navigate to the directory, download, open each analysis script and change the export location to wherever you wish to save the plots. (By default, it is set to my computer's directory)
+The analysis scripts find their data relative to their own folder and save figures next to themselves, so they can be run from anywhere in a fresh clone:
+
+```bash
+pip install numpy pandas scipy matplotlib utm mcap-ros2-support rosbags
+python3 "Lab 2 RTK GPS/analysis/run_all_rtk_analyses.py"
+python3 "Lab 4 IMU Odometry/5m_circle/plot_NE_from_heading.py"
+```
+
+- The Lab 1 scripts take bag folders as arguments and open the plot in a window instead of saving it, e.g. `python3 "Lab 1 GPS BU-353N/analysis/analyse_position_hist.py" --open "Lab 1 GPS BU-353N/data/open_data" --occluded "Lab 1 GPS BU-353N/data/occluded_stationary_data"`.
+- Two scripts need data that is not in the repository: `Lab 3 .../imu_bag_1/allan_from_csv.py` (the multi-hour stationary bag) and `Lab 5 .../quaternion_data.py` (`driving_data_0.mcap`; its output, `imu_heading_data.csv`, is committed).
+
+Each lab's `src/` folder is its own colcon workspace (Labs 1 and 2 both define a package called `gps_driver`, so build them separately):
+
+```bash
+cd "Lab 3 IMU VectorNav VN100"
+rosdep install --from-paths src --ignore-src -y
+colcon build && source install/setup.bash
+ros2 launch vn_driver driver.launch.py port:=/dev/ttyUSB0
+```
+
+The Lab 1 and Lab 2 drivers start the same way with `ros2 launch gps_driver gps_launch.py` and `ros2 launch gps_driver rtk_driver_launch.py`.
 
 ## Analysis & Results
 
