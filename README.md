@@ -4,7 +4,7 @@ Some of the work I did for the **EECE5554 - Robot Sensing and Navigation** cours
 
 ## Course Overview
 
-This repository contains my approach to projects involving, among several other things, writing Python drivers in ROS2 for various sensors and navigation systems used in robotics, including GPS, RTK GPS, IMU sensors, and ROS2 implementations. Each lab includes comprehensive technical reports documenting methodologies, analysis, and results.
+This repository contains my approach to projects involving, among several other things, writing Python drivers in ROS2 for various sensors and navigation systems used in robotics, including GPS, RTK GPS, IMU sensors, and ROS2 implementations. Labs 1-5 each include a PDF report with the analysis and results.
 
 ## Repository Structure
 
@@ -21,28 +21,30 @@ This repository contains my approach to projects involving, among several other 
 
 - **Lab 2: RTK GPS**
   - Real-Time Kinematic (RTK) GPS positioning
-  - High-precision positioning with centimeter-level accuracy
+  - Stationary spread about the mean position (RMS): 0.26 m in open sky vs. 2.18 m occluded; walking path: 0.13 m RMS from a straight-line fit. The RTK data came from the course's receiver emulator
   - Analysis of stationary and moving RTK data
   - Comparison between standard GPS and RTK performance
-  - **[Lab Report (PDF)](Lab%202%20RTK%20GPS/Lab%202%20Report.pdf)** - Comprehensive report on RTK vs. standalone GPS performance
+  - **[Lab Report (PDF)](Lab%202%20RTK%20GPS/Lab%202%20Report.pdf)** - Report on RTK vs. standalone GPS performance
 
 - **Lab 3: IMU VectorNav VN100**
   - Inertial Measurement Unit (IMU) sensor integration
   - Orientation and angular velocity measurements
-  - Sensor calibration and error analysis
-  - Allan Deviation analysis for sensor characterization
+  - Stationary noise analysis
+  - Allan deviation of the gyro axes (script and figure; the multi-hour input bag is not included)
   - **[Lab Report (PDF)](Lab%203%20IMU%20VectorNav%20VN100/Lab%203%20Report.pdf)** - Quiz documentation with IMU data analysis and video synchronization
+  - The driver converted the gyro from deg/s to rad/s, but the VN-100 already reports rad/s. This was fixed after submission and the committed gyro figures were regenerated, so they differ from the PDF.
 
 - **Lab 4: IMU Odometry**
   - Dead reckoning using IMU data
   - Trajectory reconstruction from inertial measurements
   - Magnetometer calibration (hard-iron and soft-iron correction)
   - Gyroscope and accelerometer integration
-  - **[Lab Report (PDF)](Lab%204%20IMU%20Odometry/Lab%204%20Report.pdf)** - Complete analysis of circle and square walking patterns
+  - **[Lab Report (PDF)](Lab%204%20IMU%20Odometry/Lab%204%20Report.pdf)** - Circle and square walking analysis
+  - The magnetometer heading was computed with the opposite sign to the gyro heading. This was fixed after submission and the heading and trajectory figures were regenerated; the PDF shows the originals.
 
 - **Lab 5: Automotive Dead Reckoning**
   - Integration of VectorNav VN-100 IMU and BU-353N GPS for vehicle navigation
-  - Multi-sensor fusion for improved positioning accuracy
+  - Heading and forward-velocity estimates fusing gyro, magnetometer, accelerometer and GPS data
   - Dead reckoning implementation for automotive applications
   - Complementary filtering and sensor fusion techniques
   - **[Lab Report (PDF)](Lab%205%20Automotive%20Dead%20Reckoning/Lab5%20Report.pdf)** - Automotive sensor fusion analysis
@@ -68,7 +70,7 @@ This repository contains my approach to projects involving, among several other 
 ## Documentation
 
 Each lab folder contains:
-- **Technical Reports (PDF)** - Comprehensive reports with analysis and results
+- **Reports (PDF)** - Analysis and results (Labs 1-5)
 - **Source Code** - Python scripts for data collection and analysis
 - **Data Visualization** - Plots and figures illustrating sensor performance
 - **Analysis Scripts** - Tools for processing ROS2 bag files and sensor data
@@ -108,8 +110,8 @@ The Lab 1 and Lab 2 drivers start the same way with `ros2 launch gps_driver gps_
 ## Analysis & Results
 
 Each lab includes:
-- Comprehensive technical reports in PDF format
-- Data collected and analyzed from actual sensor experiments
+- A report in PDF format
+- Recorded sensor data (the Lab 2 RTK data came from the course's receiver emulator)
 - Analysis scripts for processing ROS2 bag files
 - Plots and visualizations of sensor performance
 - Performance metrics and error analysis
@@ -118,11 +120,11 @@ Each lab includes:
 
 ## Highlights
 
-- **GPS Analysis**: Statistical error characterization with RMS calculations and HDOP analysis
-- **RTK GPS**: Demonstrated centimeter-level accuracy in open environments
+- **GPS Analysis**: RMS error about the mean position (stationary) and from a straight-line fit (walking)
+- **RTK GPS**: 0.26 m RMS spread in open sky vs. 2.18 m occluded (emulated receiver)
 - **IMU Calibration**: Hard-iron and soft-iron magnetometer correction
 - **Dead Reckoning**: Integration-based position estimation with drift analysis
-- **Sensor Fusion**: Multi-sensor integration for improved navigation accuracy
+- **Sensor Fusion**: Complementary filtering of IMU, magnetometer and GPS data
 
 ## Author
 
