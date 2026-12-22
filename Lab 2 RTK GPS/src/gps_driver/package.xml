@@ -21,6 +21,8 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>python3-serial</exec_depend>
+  <exec_depend>python3-utm</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
 
   <!-- Required when installing interfaces -->
   <member_of_group>rosidl_interface_packages</member_of_group>

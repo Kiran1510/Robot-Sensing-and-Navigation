@@ -18,12 +18,13 @@
 
   <!-- Runtime dependencies -->
   <exec_depend>rosidl_default_runtime</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
 
   <!-- Failsafe: explicitly declare membership for interface generation -->
   <member_of_group>rosidl_interface_packages</member_of_group>
 
   <export>
     <build_type>ament_cmake</build_type>
-    <member_of_group>rosidl_interface_packages</member_of_group>
   </export>
 </package>

@@ -3,15 +3,17 @@
 <package format="3">
   <name>gps_driver</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="kiran@todo.todo">kiran</maintainer>
-  <license>TODO: License declaration</license>
+  <description>ROS 2 driver that publishes BU-353N GPGGA fixes as gps_msgs/Customgps</description>
+  <maintainer email="kiransairam1@gmail.com">Kiran Sairam</maintainer>
+  <license>MIT</license>
 
   <depend>rclpy</depend>
   <depend>gps_msgs</depend>
   <depend>std_msgs</depend>
-  <depend>utm</depend>
-  <depend>python3-serial</depend>
+  <depend>builtin_interfaces</depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <exec_depend>python3-utm</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>
