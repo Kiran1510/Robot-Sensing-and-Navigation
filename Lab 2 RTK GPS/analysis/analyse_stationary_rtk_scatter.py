@@ -59,9 +59,10 @@ y_max = max(n_open_rel.max(), n_occl_rel.max()) + margin
 plt.xlim(x_min, x_max)
 plt.ylim(y_min, y_max)
 
-# Centroid markers placed near origin
+# Centroid markers: each run is centered on its own centroid, so both sit at
+# the origin (their real separation is the dE/dN printed in the box)
 plt.scatter(0, 0, s=120, color="tab:blue", edgecolor='black', marker='*', label="open centroid", zorder=5)
-plt.scatter(0.1, -0.1, s=120, color="tab:red", edgecolor='black', marker='P', label="occluded centroid", zorder=5)
+plt.scatter(0, 0, s=120, color="tab:red", edgecolor='black', marker='P', label="occluded centroid", zorder=5)
 
 plt.legend(loc="upper left")
 
