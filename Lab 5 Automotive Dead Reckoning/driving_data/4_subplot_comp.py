@@ -2,9 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import integrate, signal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 # Reading driving data from csv file
-df = pd.read_csv('driving_data_0_imu.csv')
+df = pd.read_csv(HERE / 'driving_data_0_imu.csv')
 
 mag_x = df['mag_x'].values
 mag_y = df['mag_y'].values
@@ -13,7 +16,7 @@ timestamps = df['t'].values
 timestamps = timestamps - timestamps[0]
 
 # Reading IMU heading data
-df_imu_heading = pd.read_csv('imu_heading_data.csv')
+df_imu_heading = pd.read_csv(HERE / 'imu_heading_data.csv')
 imu_yaw = df_imu_heading['imu_yaw'].values
 imu_time = df_imu_heading['time'].values
 imu_time = imu_time - imu_time[0]
@@ -32,7 +35,8 @@ mag_centered = mag_raw - hard_iron_offset
 mag_calibrated = (soft_iron_matrix @ mag_centered.T).T
 
 # Calculating calibrated yaw from magnetometer
-yaw_mag = np.arctan2(mag_calibrated[:, 1], mag_calibrated[:, 0])
+# VN-100 body frame is x forward, y right, z down, so atan2(-my, mx) turns the same way as gyro_z
+yaw_mag = np.arctan2(-mag_calibrated[:, 1], mag_calibrated[:, 0])
 yaw_mag_unwrapped = np.unwrap(yaw_mag)
 
 # Integrating gyro to get yaw
@@ -92,6 +96,6 @@ axes[3].set_title('IMU heading estimate')
 axes[3].grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('fig_3.png', dpi=300, bbox_inches='tight')
+plt.savefig(HERE / 'fig_3.png', dpi=300, bbox_inches='tight')
 
 print("\nplot saved as 'fig_3.png'")

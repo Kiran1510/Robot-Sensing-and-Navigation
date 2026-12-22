@@ -20,7 +20,7 @@ def generate_launch_description():
         parameters=[
             {'port': LaunchConfiguration('port')},
             {'baudrate': 115200},
-            {'sampling_rate': 40.0}
+            {'target_rate_hz': 40}
         ],
         arguments=['--ros-args', '--log-level', 'info']
     )

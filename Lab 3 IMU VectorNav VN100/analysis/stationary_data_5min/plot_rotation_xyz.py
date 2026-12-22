@@ -3,9 +3,12 @@ import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-# Read CSV file from command line argument
-csv_path = sys.argv[1]
+HERE = Path(__file__).resolve().parent
+
+# Read CSV file from command line argument (default: the CSV next to this script)
+csv_path = sys.argv[1] if len(sys.argv) > 1 else HERE / "stationary_data_5min_0.csv"
 df = pd.read_csv(csv_path)
 
 # Time 40 Hz
@@ -15,6 +18,7 @@ elif 'ros_t' in df.columns:
     t = df['ros_t'].to_numpy(dtype=float)
 else:
     t = np.arange(len(df), dtype=float) * (1.0/40.0)
+t = t - t[0]  # start time at zero
 
 # Parse Yaw, Pitch, Roll (deg) from $VNYMR line in 'raw' column
 # Format: $VNYMR, Yaw,Pitch,Roll, MagX,MagY,MagZ, AccX,AccY,AccZ, GyroX,GyroY,GyroZ*CS
@@ -39,6 +43,6 @@ for ax in axes:
     ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-out = 'rotation_xyz.png'
+out = HERE / 'rotation_xyz.png'
 plt.savefig(out, dpi=200)
 print('Saved:', out)

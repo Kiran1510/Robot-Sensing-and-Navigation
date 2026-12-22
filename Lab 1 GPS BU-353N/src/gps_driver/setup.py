@@ -12,12 +12,12 @@ setup(
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', ['launch/gps_launch.py']),
     ],
-    install_requires=['setuptools', 'serial', 'utm'],
+    install_requires=['setuptools', 'pyserial', 'utm'],
     zip_safe=True,
-    maintainer='kiran',
-    maintainer_email='kiran@todo.todo',
+    maintainer='Kiran Sairam',
+    maintainer_email='kiransairam1@gmail.com',
     description='ROS2 Driver for GPS puck',
-    license='TODO: License declaration',
+    license='MIT',
     extras_require={
         'test': [
             'pytest',

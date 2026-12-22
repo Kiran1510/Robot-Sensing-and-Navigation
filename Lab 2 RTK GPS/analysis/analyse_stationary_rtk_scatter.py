@@ -3,13 +3,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 from mcap_ros2.reader import read_ros2_messages
-from gps_driver.msg import Customrtk  #making msg discoverable
 
 #File paths and topic
-OPEN_FILE = Path("/home/kiran-sairam/gnss/data/open_data_rtk/open_data_rtk_0.mcap")
-OCCL_FILE = Path("/home/kiran-sairam/gnss/data/occluded_data_rtk/occluded_data_rtk_0.mcap")
+HERE      = Path(__file__).resolve().parent
+OPEN_FILE = HERE.parent / "data/open_data_rtk/open_data_rtk_0.mcap"
+OCCL_FILE = HERE.parent / "data/occluded_data_rtk/occluded_data_rtk_0.mcap"
 TOPIC     = "/gps"
-OUT_PNG   = Path("/home/kiran-sairam/gnss/analysis/stationary_rtk_northing_vs_easting.png")
+OUT_PNG   = HERE / "stationary_rtk_northing_vs_easting.png"
 
 def utm_arrays(mcap_path: Path, topic: str):
     e, n = [], []
@@ -59,9 +59,10 @@ y_max = max(n_open_rel.max(), n_occl_rel.max()) + margin
 plt.xlim(x_min, x_max)
 plt.ylim(y_min, y_max)
 
-# Centroid markers placed near origin
+# Centroid markers: each run is centered on its own centroid, so both sit at
+# the origin (their real separation is the dE/dN printed in the box)
 plt.scatter(0, 0, s=120, color="tab:blue", edgecolor='black', marker='*', label="open centroid", zorder=5)
-plt.scatter(0.1, -0.1, s=120, color="tab:red", edgecolor='black', marker='P', label="occluded centroid", zorder=5)
+plt.scatter(0, 0, s=120, color="tab:red", edgecolor='black', marker='P', label="occluded centroid", zorder=5)
 
 plt.legend(loc="upper left")
 

@@ -5,7 +5,7 @@
 #vectornav VN-100 ROS2 driver (publishes vn_driver/msg/Vectornav on /imu)
 #reads $VNYMR from a serial port (115200 8N1)
 #validates checksum, parses VN order, remaps to ROS ENU
-#converts Euler (deg) -> quaternion; gyro deg/s -> rad/s; mag Gauss -> Tesla
+#converts Euler (deg) -> quaternion; mag Gauss -> Tesla (gyro is already rad/s)
 #publishes on line arrival; optionally configures & confirms 40 Hz on startup
 
 
@@ -87,9 +87,9 @@ def query_imu_rate(ser: serial.Serial, logger) -> int | None:
                         logger.info(f"[VN] Reported async rate (reg 07): {rate} Hz")
                         return int(round(rate))
                 except Exception:
-                    logger.warn(f"[VN] Could not parse rate from: {line}")
+                    logger.warning(f"[VN] Could not parse rate from: {line}")
                     return None
-        logger.warn("[VN] No readable response to VNRRG,07")
+        logger.warning("[VN] No readable response to VNRRG,07")
         return None
     finally:
         ser.timeout = old_to
@@ -134,7 +134,7 @@ class IMUDriver(Node):
             try:
                 raw = self.ser.readline().decode('utf-8', errors='ignore').strip()
             except Exception as e:
-                self.get_logger().warn(f"serial read error: {e}")
+                self.get_logger().warning(f"serial read error: {e}")
                 continue
             if not raw:
                 continue
@@ -158,7 +158,6 @@ class IMUDriver(Node):
                 gyrX_e, gyrY_e, gyrZ_e = ned_vec_to_enu(gyrX_n, gyrY_n, gyrZ_n)
                 magX_e, magY_e, magZ_e = ned_vec_to_enu(magX_n, magY_n, magZ_n)
 
-                gyrX_e *= DEG2RAD; gyrY_e *= DEG2RAD; gyrZ_e *= DEG2RAD
                 magX_e *= GAUSS_TO_TESLA; magY_e *= GAUSS_TO_TESLA; magZ_e *= GAUSS_TO_TESLA
 
                 yaw_e, pitch_e, roll_e = ned_ypr_to_enu_rpy(yaw_n, pitch_n, roll_n)
@@ -190,7 +189,7 @@ class IMUDriver(Node):
                 self.pub.publish(self.msg)
 
             except Exception as e:
-                self.get_logger().warn(f"parse/publish error: {e}")
+                self.get_logger().warning(f"parse/publish error: {e}")
                 continue
 
     def destroy_node(self):

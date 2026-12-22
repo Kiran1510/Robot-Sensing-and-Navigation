@@ -2,9 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import integrate, signal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 # Reading driving data from csv
-df = pd.read_csv('driving_data_0_imu.csv')
+df = pd.read_csv(HERE / 'driving_data_0_imu.csv')
 
 acc_x = df['acc_x'].values
 mag_x = df['mag_x'].values
@@ -21,7 +24,7 @@ acc_x_corrected = acc_x - acc_x_bias
 vel_imu_raw = integrate.cumulative_trapezoid(acc_x_corrected, timestamps, initial=0)
 
 # Calculating GPS velocity
-gps_df = pd.read_csv('driving_data_0_gps.csv')
+gps_df = pd.read_csv(HERE / 'driving_data_0_gps.csv')
 
 lat = np.radians(gps_df['latitude'].values)
 lon = np.radians(gps_df['longitude'].values)
@@ -75,7 +78,8 @@ mag_raw = np.column_stack([mag_x, mag_y])
 mag_centered = mag_raw - hard_iron_offset
 mag_calibrated = (soft_iron_matrix @ mag_centered.T).T
 
-yaw_mag = np.arctan2(mag_calibrated[:, 1], mag_calibrated[:, 0])
+# VN-100 body frame is x forward, y right, z down, so atan2(-my, mx) turns the same way as gyro_z
+yaw_mag = np.arctan2(-mag_calibrated[:, 1], mag_calibrated[:, 0])
 yaw_mag_unwrapped = np.unwrap(yaw_mag)
 
 gyro_bias = np.mean(gyro_z)
@@ -96,8 +100,9 @@ yaw_gyro_hpf = signal.filtfilt(b_hpf_yaw, a_hpf_yaw, yaw_gyro)
 yaw_fused = yaw_mag_lpf + yaw_gyro_hpf
 
 # Decomposing velocity into easting and northing components
+# yaw increases with CW turns (like gyro_z), the opposite of the CCW math angle, so north uses -sin(yaw)
 ve = vel_fused * np.cos(yaw_fused)
-vn = vel_fused * np.sin(yaw_fused)
+vn = -vel_fused * np.sin(yaw_fused)
 
 # Integrating to get displacement
 xe = integrate.cumulative_trapezoid(ve, timestamps, initial=0)
@@ -107,9 +112,19 @@ xn = integrate.cumulative_trapezoid(vn, timestamps, initial=0)
 easting_zeroed = utm_easting - utm_easting[0]
 northing_zeroed = utm_northing - utm_northing[0]
 
-# Calculating GPS heading for alignment
-gps_heading_initial = np.arctan2(utm_northing[1] - utm_northing[0], utm_easting[1] - utm_easting[0])
-imu_heading_initial = yaw_fused[0]
+# Calculating headings for alignment: the direction travelled over the first 30 s of motion,
+# measured the same way on both paths (distance-weighted centroid of points more than 1 m from
+# the start). Comparing a single yaw sample at t=0 with the GPS direction does not work here
+# because the car is parked at t=0 and turns while pulling away.
+def path_heading(e, n, t, window_s=30.0, min_dist=1.0):
+    in_window = (t - t[0]) <= window_s
+    de, dn = e[in_window] - e[0], n[in_window] - n[0]
+    dist = np.sqrt(de**2 + dn**2)
+    moving = dist > min_dist
+    return np.arctan2(np.sum(dn[moving] * dist[moving]), np.sum(de[moving] * dist[moving]))
+
+gps_heading_initial = path_heading(utm_easting, utm_northing, gps_time)
+imu_heading_initial = path_heading(xe, xn, timestamps)
 
 # Rotating angle to align IMU with GPS
 rotation_angle = gps_heading_initial - imu_heading_initial
@@ -136,7 +151,7 @@ plt.grid(True, alpha=0.3)
 plt.axis('equal')
 plt.tight_layout()
 
-plt.savefig('fig_6.png', dpi=300, bbox_inches='tight')
+plt.savefig(HERE / 'fig_6.png', dpi=300, bbox_inches='tight')
 
 print("\nplot saved as 'fig_6.png'")
 print(f"IMU trajectory range: E=[{xe_rotated.min():.1f}, {xe_rotated.max():.1f}], N=[{xn_rotated.min():.1f}, {xn_rotated.max():.1f}]")

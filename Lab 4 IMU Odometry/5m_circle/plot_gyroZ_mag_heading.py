@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/5m_circle/5m_circle_0_imu.csv")
+csv_path = Path(__file__).resolve().parent / "5m_circle_0_imu.csv"
 out_fig = csv_path.with_name("Gyro Z rate + angle + mag heading fig4.png")
 
 bias_samples = 80  # First ~2 s at ~40 Hz
@@ -38,10 +38,12 @@ def main():
     dt = np.diff(t, prepend=t[0])
     angle_z = np.cumsum(0.5 * (gz_d + np.r_[gz_d[:1], gz_d[:-1]]) * dt)
 
-    # Magnetometer heading (enu: atan2(y, x))
+    # Magnetometer heading
+    # The IMU z axis points down, so gyro_z is positive for clockwise turns seen
+    # from above; atan2(-y, x) gives a heading that turns the same way.
     mx = df["mag_x"].to_numpy(float)
     my = df["mag_y"].to_numpy(float)
-    heading = np.arctan2(my, mx)         # [-pi, pi]
+    heading = np.arctan2(-my, mx)        # [-pi, pi]
     heading_unwrapped = np.unwrap(heading)
 
     fig, axs = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
@@ -58,7 +60,7 @@ def main():
     axs[1].grid(True)
     axs[1].legend(loc="upper left")
 
-    axs[2].plot(t, heading_unwrapped, lw=1.2, label="mag heading = unwrap(atan2(y, x))")
+    axs[2].plot(t, heading_unwrapped, lw=1.2, label="mag heading = unwrap(atan2(-y, x))")
     axs[2].set_xlabel("time (s)")
     axs[2].set_ylabel("heading (rad)")
     axs[2].grid(True)

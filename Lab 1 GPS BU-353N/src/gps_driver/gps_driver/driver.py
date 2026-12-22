@@ -139,7 +139,7 @@ class GPSPublisher(Node):
 
     def _poll_and_publish(self):
         if self.ser is None:
-            self.get_logger().warn("Serial not available.")
+            self.get_logger().warning("Serial not available.")
             return
 
         try:
@@ -162,7 +162,7 @@ class GPSPublisher(Node):
             try:
                 utm_e, utm_n, zone, letter = utm.from_latlon(lat, lon)
             except Exception as e:
-                self.get_logger().warn(f"UTM conversion failed for lat={lat}, lon={lon}: {e}")
+                self.get_logger().warning(f"UTM conversion failed for lat={lat}, lon={lon}: {e}")
                 return
 
             # Build Customgps message
@@ -191,7 +191,7 @@ class GPSPublisher(Node):
 
         #warn if no data in > 5 s
         if (self.get_clock().now() - self.last_rx_time).nanoseconds > 5e9:
-            self.get_logger().warn("No GPGGA received in the last 5 seconds.")
+            self.get_logger().warning("No GPGGA received in the last 5 seconds.")
 
     def destroy_node(self):
         try:

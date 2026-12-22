@@ -1,9 +1,12 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 # Reading driving data from csv
-df = pd.read_csv('driving_data_0_imu.csv')
+df = pd.read_csv(HERE / 'driving_data_0_imu.csv')
 
 # Extracting magnetometer data
 mag_x = df['mag_x'].values
@@ -21,8 +24,9 @@ mag_centered = mag_raw - hard_iron_offset
 mag_calibrated = (soft_iron_matrix @ mag_centered.T).T
 
 # Calculating yaw angles in radians
-yaw_raw = np.arctan2(mag_y, mag_x)
-yaw_calibrated = np.arctan2(mag_calibrated[:, 1], mag_calibrated[:, 0])
+# VN-100 body frame is x forward, y right, z down, so atan2(-my, mx) turns the same way as gyro_z
+yaw_raw = np.arctan2(-mag_y, mag_x)
+yaw_calibrated = np.arctan2(-mag_calibrated[:, 1], mag_calibrated[:, 0])
 
 # Unwrapping angles for better plots
 yaw_raw_unwrapped = np.unwrap(yaw_raw)
@@ -44,6 +48,6 @@ plt.title('magnetometer yaw comparison')
 plt.legend()
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
-plt.savefig('fig_1.png', dpi=300, bbox_inches='tight')
+plt.savefig(HERE / 'fig_1.png', dpi=300, bbox_inches='tight')
 
 print("\nplot saved as 'fig_1.png'")

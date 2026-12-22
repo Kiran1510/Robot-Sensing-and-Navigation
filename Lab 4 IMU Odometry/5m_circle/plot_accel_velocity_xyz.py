@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Path to the IMU data CSV file
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/5m_circle/5m_circle_0_imu.csv")
+csv_path = Path(__file__).resolve().parent / "5m_circle_0_imu.csv"
 
 out_x = csv_path.with_name("Accel X + velocity X fig5.png")
 out_y = csv_path.with_name("Accel Y + velocity Y fig6.png")

@@ -6,14 +6,15 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 
 # Path to CSV files
-csv_path = "/home/kiran-sairam/imu_ws/analysis/11sec_motion/11sec_motion_0.csv"
+HERE = Path(__file__).resolve().parent
+csv_path = HERE / "11sec_motion_0.csv"
 df = pd.read_csv(csv_path)
 
 # Extract time
-if 'ros_header_t_sec' in df.columns:
-    t = df['ros_header_t_sec'].to_numpy(dtype=float)
-elif 'bag_t_sec' in df.columns:
-    t = df['bag_t_sec'].to_numpy(dtype=float)
+if 'ros_t' in df.columns:
+    t = df['ros_t'].to_numpy(dtype=float)
+elif 'bag_t' in df.columns:
+    t = df['bag_t'].to_numpy(dtype=float)
 else:
     t = np.arange(len(df)) * (1.0/40.0)
 
@@ -44,6 +45,6 @@ for ax in axes:
 
 plt.tight_layout()
 
-out_path = Path("/home/kiran-sairam/imu_ws/analysis/11sec_motion/rotation_xyz_11sec.png")
+out_path = HERE / "rotation_xyz_11sec.png"
 plt.savefig(out_path, dpi=200)
 print("Saved:", out_path)

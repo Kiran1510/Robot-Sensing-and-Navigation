@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 import subprocess
+import sys
 from pathlib import Path
 
-ANALYSIS_DIR = Path("/home/kiran-sairam/gnss/analysis")
+ANALYSIS_DIR = Path(__file__).resolve().parent
 scripts = [
     "analyse_stationary_rtk_scatter.py",
     "analyse_stationary_rtk_altitude.py",
@@ -16,7 +17,7 @@ for s in scripts:
     p = ANALYSIS_DIR / s
     if p.exists():
         print(f"{s}")
-        subprocess.run(["python3", str(p)], check=False)
+        subprocess.run([sys.executable, str(p)], check=False)
     else:
         print(f"missing: {s}")
 print("\n all analyses complete")

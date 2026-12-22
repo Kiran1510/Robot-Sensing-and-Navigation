@@ -13,7 +13,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   DEPENDENCIES std_msgs
 )
 
-#ixport message runtime dependencies
+#export message runtime dependencies
 ament_export_dependencies(rosidl_default_runtime)
 
 # Install RTK Python executable only

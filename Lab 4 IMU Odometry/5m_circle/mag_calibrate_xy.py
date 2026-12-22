@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Path to the IMU data CSV file
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/5m_circle/5m_circle_0_imu.csv")
+csv_path = Path(__file__).resolve().parent / "5m_circle_0_imu.csv"
 out_png = csv_path.with_name("Magnetometer XY calibration fig1.png")
 
 # Tesla to milligauss

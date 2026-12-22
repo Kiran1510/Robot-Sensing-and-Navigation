@@ -4,8 +4,8 @@
   <version>0.0.0</version>
   <description>Custom GNSS message definitions</description>
 
-  <maintainer email="kiran@todo.todo">kiran</maintainer>
-  <license>TODO</license>
+  <maintainer email="kiransairam1@gmail.com">Kiran Sairam</maintainer>
+  <license>MIT</license>
 
   <!-- Build tools -->
   <buildtool_depend>ament_cmake</buildtool_depend>
@@ -20,5 +20,9 @@
 
   <!-- Tag to mark this as an interface package -->
   <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
 </package>
 

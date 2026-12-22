@@ -46,7 +46,6 @@ def plot_hist(distances, title, bins):
     plt.xlabel("Distance from centroid (m)")
     plt.ylabel("Count")
     plt.grid(True, axis="y", alpha=0.3)
-    plt.legend(loc="upper left")
     plt.tight_layout()
 
 def main():

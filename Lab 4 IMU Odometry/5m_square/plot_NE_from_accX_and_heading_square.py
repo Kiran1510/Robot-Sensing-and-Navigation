@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Paths to input CSV and output files
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/5m_square/5m_square_0_imu.csv")
+csv_path = Path(__file__).resolve().parent / "5m_square_0_imu.csv"
 out_png = csv_path.with_name("NE_position_from_accX_and_heading_square.png")
 
 acc_bias_secs = 2.0   # seconds at start to estimate accel bias
@@ -64,7 +64,9 @@ def main():
     hdg_gyro -= hdg_gyro[0]
 
     # Magnetometer heading
-    hdg_mag = np.unwrap(np.arctan2(my, mx))
+    # The IMU z axis points down, so gyro_z is positive for clockwise turns seen
+    # from above; atan2(-y, x) gives a heading that turns the same way.
+    hdg_mag = np.unwrap(np.arctan2(-my, mx))
     hdg_mag -= hdg_mag[0]
 
     # Fit gyro heading to magnetometer heading

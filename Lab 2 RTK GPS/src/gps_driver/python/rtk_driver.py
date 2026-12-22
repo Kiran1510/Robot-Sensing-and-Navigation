@@ -112,7 +112,7 @@ class RTKPublisher(Node):
             )
 
         except Exception as e:
-            self.get_logger().warn(f"Error reading RTK data: {e}")
+            self.get_logger().warning(f"Error reading RTK data: {e}")
 
 
 def main(args=None):
