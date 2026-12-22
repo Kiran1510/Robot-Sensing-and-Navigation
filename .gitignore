@@ -1,1 +1,13 @@
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# colcon / ROS 2 workspace output
+build/
+install/
+log/
