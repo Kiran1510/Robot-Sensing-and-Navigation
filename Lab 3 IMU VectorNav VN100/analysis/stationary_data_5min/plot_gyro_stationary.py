@@ -5,8 +5,8 @@ import numpy as np
 from pathlib import Path
 
 # File paths to CSV files
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/stationary_data_5min/stationary_data_5min_0.csv")
-outdir = Path("/home/kiran-sairam/imu_ws/analysis/stationary_data_5min")
+outdir = Path(__file__).resolve().parent
+csv_path = outdir / "stationary_data_5min_0.csv"
 
 # Load CSV data
 print(f"Loading CSV: {csv_path}")

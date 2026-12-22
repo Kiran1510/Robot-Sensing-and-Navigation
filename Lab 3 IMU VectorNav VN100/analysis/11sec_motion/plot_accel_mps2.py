@@ -5,8 +5,9 @@ import numpy as np
 from pathlib import Path
 
 # Path to CSV file
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/11sec_motion/11sec_motion_0.csv")
-out_png = Path("/home/kiran-sairam/imu_ws/analysis/11sec_motion/acceleration_xyz.png")
+HERE = Path(__file__).resolve().parent
+csv_path = HERE / "11sec_motion_0.csv"
+out_png = HERE / "acceleration_xyz.png"
 
 print(f"Loading CSV: {csv_path}")
 df = pd.read_csv(csv_path)

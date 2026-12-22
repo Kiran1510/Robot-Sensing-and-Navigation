@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/5m_circle/5m_circle_0_imu.csv")
+csv_path = Path(__file__).resolve().parent / "5m_circle_0_imu.csv"
 out_fig = csv_path.with_name("Gyro Z rate + angle + mag heading fig4.png")
 
 bias_samples = 80  # First ~2 s at ~40 Hz

@@ -6,9 +6,10 @@ from mcap_ros2.reader import read_ros2_messages
 from gps_driver.msg import Customrtk  #making msg discoverable
 
 # file paths and topics
-WALK_FILE = Path("/home/kiran-sairam/gnss/data/walking_data_rtk/walking_data_rtk_0.mcap")
+HERE      = Path(__file__).resolve().parent
+WALK_FILE = HERE.parent / "data/walking_data_rtk/walking_data_rtk_0.mcap"
 TOPIC     = "/gps"
-OUT_PNG   = Path("/home/kiran-sairam/gnss/analysis/moving_rtk_altitude_vs_time.png")
+OUT_PNG   = HERE / "moving_rtk_altitude_vs_time.png"
 
 def time_alt(mcap_path: Path, topic: str):
     #read header time and altitude from mcap file

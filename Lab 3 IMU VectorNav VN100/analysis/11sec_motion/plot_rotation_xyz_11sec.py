@@ -6,7 +6,8 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 
 # Path to CSV files
-csv_path = "/home/kiran-sairam/imu_ws/analysis/11sec_motion/11sec_motion_0.csv"
+HERE = Path(__file__).resolve().parent
+csv_path = HERE / "11sec_motion_0.csv"
 df = pd.read_csv(csv_path)
 
 # Extract time
@@ -44,6 +45,6 @@ for ax in axes:
 
 plt.tight_layout()
 
-out_path = Path("/home/kiran-sairam/imu_ws/analysis/11sec_motion/rotation_xyz_11sec.png")
+out_path = HERE / "rotation_xyz_11sec.png"
 plt.savefig(out_path, dpi=200)
 print("Saved:", out_path)

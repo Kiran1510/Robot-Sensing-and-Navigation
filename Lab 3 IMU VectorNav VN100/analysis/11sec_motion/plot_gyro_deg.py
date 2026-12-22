@@ -6,8 +6,9 @@ import numpy as np
 from pathlib import Path
 
 #  Path to CSV files
-CSV_FILE = "11sec_motion_0.csv"        # CSV file name
-OUT_PNG  = "gyro_rotation_deg.png"     # Output image
+HERE = Path(__file__).resolve().parent
+CSV_FILE = HERE / "11sec_motion_0.csv"        # CSV file name
+OUT_PNG  = HERE / "gyro_rotation_deg.png"     # Output image
 
 # Load CSV
 df = pd.read_csv(CSV_FILE)

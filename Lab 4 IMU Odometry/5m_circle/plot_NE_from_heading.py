@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/5m_circle/5m_circle_0_imu.csv")
+csv_path = Path(__file__).resolve().parent / "5m_circle_0_imu.csv"
 out_fig  = csv_path.with_name("5m_circle_0_NE_from_accX_and_heading.png")
 
 bias_secs_acc = 2.0   # Seconds to estimate accel bias

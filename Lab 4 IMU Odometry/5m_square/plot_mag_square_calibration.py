@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Paths to input CSV and output files
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/5m_square/5m_square_0_imu.csv")
+csv_path = Path(__file__).resolve().parent / "5m_square_0_imu.csv"
 out_png = csv_path.with_name("Mag XY, raw vs calibrated fig9.png")
 out_txt = csv_path.with_name("Mag XY, raw vs calibrated.txt")
 

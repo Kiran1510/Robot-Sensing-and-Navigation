@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 ## Path to the CSV file containing IMU data
-csv_path = Path("/home/kiran-sairam/imu_ws/analysis/5m_square/5m_square_0_imu.csv")
+csv_path = Path(__file__).resolve().parent / "5m_square_0_imu.csv"
 
 bias_secs = 2.0      # seconds used to estimate initial bias
 smooth_win = 5       # moving-average window for plots; <=1 disables

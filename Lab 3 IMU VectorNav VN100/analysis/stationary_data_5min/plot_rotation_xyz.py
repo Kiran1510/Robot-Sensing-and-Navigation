@@ -3,9 +3,12 @@ import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-# Read CSV file from command line argument
-csv_path = sys.argv[1]
+HERE = Path(__file__).resolve().parent
+
+# Read CSV file from command line argument (default: the CSV next to this script)
+csv_path = sys.argv[1] if len(sys.argv) > 1 else HERE / "stationary_data_5min_0.csv"
 df = pd.read_csv(csv_path)
 
 # Time 40 Hz
@@ -39,6 +42,6 @@ for ax in axes:
     ax.grid(True, alpha=0.3)
 
 plt.tight_layout()
-out = 'rotation_xyz.png'
+out = HERE / 'rotation_xyz.png'
 plt.savefig(out, dpi=200)
 print('Saved:', out)
