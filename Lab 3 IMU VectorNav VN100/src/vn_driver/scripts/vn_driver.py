@@ -5,7 +5,7 @@
 #vectornav VN-100 ROS2 driver (publishes vn_driver/msg/Vectornav on /imu)
 #reads $VNYMR from a serial port (115200 8N1)
 #validates checksum, parses VN order, remaps to ROS ENU
-#converts Euler (deg) -> quaternion; gyro deg/s -> rad/s; mag Gauss -> Tesla
+#converts Euler (deg) -> quaternion; mag Gauss -> Tesla (gyro is already rad/s)
 #publishes on line arrival; optionally configures & confirms 40 Hz on startup
 
 
@@ -158,7 +158,6 @@ class IMUDriver(Node):
                 gyrX_e, gyrY_e, gyrZ_e = ned_vec_to_enu(gyrX_n, gyrY_n, gyrZ_n)
                 magX_e, magY_e, magZ_e = ned_vec_to_enu(magX_n, magY_n, magZ_n)
 
-                gyrX_e *= DEG2RAD; gyrY_e *= DEG2RAD; gyrZ_e *= DEG2RAD
                 magX_e *= GAUSS_TO_TESLA; magY_e *= GAUSS_TO_TESLA; magZ_e *= GAUSS_TO_TESLA
 
                 yaw_e, pitch_e, roll_e = ned_ypr_to_enu_rpy(yaw_n, pitch_n, roll_n)

@@ -23,10 +23,13 @@ else:
 # Setting plot 
 gyro_cols = ["gyro_x", "gyro_y", "gyro_z"]
 titles = ["Gyro X (rad/s)", "Gyro Y (rad/s)", "Gyro Z (rad/s)"]
+# This CSV was recorded with a driver that multiplied the VN-100 gyro output
+# (already in rad/s) by pi/180, so undo that before plotting.
+driver_fix = 180.0 / np.pi
 
 fig, axes = plt.subplots(1, 3, figsize=(15, 4))
 for i, col in enumerate(gyro_cols):
-    axes[i].plot(t, df[col], marker='.', markersize=2, linewidth=1)
+    axes[i].plot(t, df[col] * driver_fix, marker='.', markersize=2, linewidth=1)
     axes[i].set_title(titles[i])
     axes[i].set_xlabel("Time (s)")
     axes[i].set_ylabel("Angular Rate (rad/s)")

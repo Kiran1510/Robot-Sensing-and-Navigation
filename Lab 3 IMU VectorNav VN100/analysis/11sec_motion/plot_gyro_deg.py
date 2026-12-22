@@ -24,9 +24,12 @@ t = t - t[0]  # start time at zero
 
 # Gyro (rad/s to deg/s)
 rad2deg = 180.0 / np.pi
-gx = df["gyro_x"].to_numpy() * rad2deg
-gy = df["gyro_y"].to_numpy() * rad2deg
-gz = df["gyro_z"].to_numpy() * rad2deg
+# This CSV was recorded with a driver that multiplied the VN-100 gyro output
+# (already in rad/s) by pi/180, so undo that first.
+driver_fix = 180.0 / np.pi
+gx = df["gyro_x"].to_numpy() * driver_fix * rad2deg
+gy = df["gyro_y"].to_numpy() * driver_fix * rad2deg
+gz = df["gyro_z"].to_numpy() * driver_fix * rad2deg
 
 # Plot
 plt.figure(figsize=(10,6))
