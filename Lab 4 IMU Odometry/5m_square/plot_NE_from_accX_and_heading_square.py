@@ -64,7 +64,9 @@ def main():
     hdg_gyro -= hdg_gyro[0]
 
     # Magnetometer heading
-    hdg_mag = np.unwrap(np.arctan2(my, mx))
+    # The IMU z axis points down, so gyro_z is positive for clockwise turns seen
+    # from above; atan2(-y, x) gives a heading that turns the same way.
+    hdg_mag = np.unwrap(np.arctan2(-my, mx))
     hdg_mag -= hdg_mag[0]
 
     # Fit gyro heading to magnetometer heading

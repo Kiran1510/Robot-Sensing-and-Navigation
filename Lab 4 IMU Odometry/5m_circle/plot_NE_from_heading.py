@@ -5,7 +5,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 csv_path = Path(__file__).resolve().parent / "5m_circle_0_imu.csv"
-out_fig  = csv_path.with_name("5m_circle_0_NE_from_accX_and_heading.png")
+out_fig  = csv_path.with_name("5m_circle_0_NE_from_accX_and_heading fig8.png")
 
 bias_secs_acc = 2.0   # Seconds to estimate accel bias
 bias_secs_gz  = 2.0   # Seconds to estimate gyro z bias
@@ -56,8 +56,10 @@ def main():
     mx = df["mag_x"].to_numpy(float)
     my = df["mag_y"].to_numpy(float)
 
-    # Magnetometer heading (ENU: atan2(N, E) = atan2(y, x)), unwrapped
-    hdg_mag = np.unwrap(np.arctan2(my, mx))
+    # Magnetometer heading, unwrapped
+    # The IMU z axis points down, so gyro_z is positive for clockwise turns seen
+    # from above; atan2(-y, x) gives a heading that turns the same way.
+    hdg_mag = np.unwrap(np.arctan2(-my, mx))
 
     # Gyro z heading (bias removed + integrated)
     gz = df["gyro_z"].to_numpy(float)
