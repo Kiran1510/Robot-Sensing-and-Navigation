@@ -2,9 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import integrate, signal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 # Reading driving data from csv
-df = pd.read_csv('driving_data_0_imu.csv')
+df = pd.read_csv(HERE / 'driving_data_0_imu.csv')
 
 acc_x = df['acc_x'].values
 acc_y = df['acc_y'].values
@@ -20,7 +23,7 @@ acc_x_corrected = acc_x - acc_x_bias
 vel_imu_raw = integrate.cumulative_trapezoid(acc_x_corrected, timestamps, initial=0)
 
 # Calculating GPS velocity, first reading csv before variable assigning
-gps_df = pd.read_csv('driving_data_0_gps.csv')
+gps_df = pd.read_csv(HERE / 'driving_data_0_gps.csv')
 
 lat = np.radians(gps_df['latitude'].values)
 lon = np.radians(gps_df['longitude'].values)
@@ -87,6 +90,6 @@ plt.legend()
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
 
-plt.savefig('dead_reckoning_comparison.png', dpi=300, bbox_inches='tight')
+plt.savefig(HERE / 'dead_reckoning_comparison.png', dpi=300, bbox_inches='tight')
 
 print("\nplot saved")

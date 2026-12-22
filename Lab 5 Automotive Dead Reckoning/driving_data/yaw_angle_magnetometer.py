@@ -1,9 +1,12 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 # Reading driving data from csv
-df = pd.read_csv('driving_data_0_imu.csv')
+df = pd.read_csv(HERE / 'driving_data_0_imu.csv')
 
 # Extracting magnetometer data
 mag_x = df['mag_x'].values
@@ -45,6 +48,6 @@ plt.title('magnetometer yaw comparison')
 plt.legend()
 plt.grid(True, alpha=0.3)
 plt.tight_layout()
-plt.savefig('fig_1.png', dpi=300, bbox_inches='tight')
+plt.savefig(HERE / 'fig_1.png', dpi=300, bbox_inches='tight')
 
 print("\nplot saved as 'fig_1.png'")

@@ -2,9 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import integrate, signal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 # Reading driving data from csv
-df = pd.read_csv('driving_data_0_imu.csv')
+df = pd.read_csv(HERE / 'driving_data_0_imu.csv')
 
 acc_x = df['acc_x'].values
 mag_x = df['mag_x'].values
@@ -21,7 +24,7 @@ acc_x_corrected = acc_x - acc_x_bias
 vel_imu_raw = integrate.cumulative_trapezoid(acc_x_corrected, timestamps, initial=0)
 
 # Calculating GPS velocity
-gps_df = pd.read_csv('driving_data_0_gps.csv')
+gps_df = pd.read_csv(HERE / 'driving_data_0_gps.csv')
 
 lat = np.radians(gps_df['latitude'].values)
 lon = np.radians(gps_df['longitude'].values)
@@ -148,7 +151,7 @@ plt.grid(True, alpha=0.3)
 plt.axis('equal')
 plt.tight_layout()
 
-plt.savefig('fig_6.png', dpi=300, bbox_inches='tight')
+plt.savefig(HERE / 'fig_6.png', dpi=300, bbox_inches='tight')
 
 print("\nplot saved as 'fig_6.png'")
 print(f"IMU trajectory range: E=[{xe_rotated.min():.1f}, {xe_rotated.max():.1f}], N=[{xn_rotated.min():.1f}, {xn_rotated.max():.1f}]")

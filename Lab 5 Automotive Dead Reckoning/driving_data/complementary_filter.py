@@ -2,9 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import integrate, signal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 # Reading driving data from csv
-df = pd.read_csv('driving_data_0_imu.csv')
+df = pd.read_csv(HERE / 'driving_data_0_imu.csv')
 
 mag_x = df['mag_x'].values
 mag_y = df['mag_y'].values
@@ -78,6 +81,6 @@ axes[1].legend()
 axes[1].grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig('yaw_complementary_filter_final.png', dpi=300, bbox_inches='tight')
+plt.savefig(HERE / 'yaw_complementary_filter_final.png', dpi=300, bbox_inches='tight')
 
 print("\nplot saved as 'yaw_complementary_filter_final.png'")

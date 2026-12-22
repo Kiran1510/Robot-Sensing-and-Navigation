@@ -2,9 +2,12 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import linalg
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 # Reading CSV file
-df = pd.read_csv('circle_data_0_imu.csv')
+df = pd.read_csv(HERE / 'circle_data_0_imu.csv')
 
 # Extracting magnetometer data (X and Y only)
 mag_x = df['mag_x'].values
@@ -134,7 +137,7 @@ circle = plt.Circle((0, 0), expected_radius, fill=False,
 plt.gca().add_patch(circle)
 
 plt.tight_layout()
-plt.savefig('fig_0.png', dpi=300, bbox_inches='tight')
+plt.savefig(HERE / 'fig_0.png', dpi=300, bbox_inches='tight')
 
 print("\n" + "="*70)
 print("plot saved as 'fig_0.png'")
