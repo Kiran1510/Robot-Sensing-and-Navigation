@@ -25,6 +25,7 @@ This repository contains my approach to projects involving, among several other 
   - Analysis of stationary and moving RTK data
   - Comparison between standard GPS and RTK performance
   - **[Lab Report (PDF)](Lab%202%20RTK%20GPS/Lab%202%20Report.pdf)** - Report on RTK vs. standalone GPS performance
+  - Revised December 2026: the standalone-GPS errors in Table 1 and the error values in the Conclusion were corrected to match the analysis scripts; the original submission is in the repository history.
 
 - **Lab 3: IMU VectorNav VN100**
   - Inertial Measurement Unit (IMU) sensor integration
