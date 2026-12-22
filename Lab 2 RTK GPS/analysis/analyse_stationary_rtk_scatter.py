@@ -3,7 +3,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 from mcap_ros2.reader import read_ros2_messages
-from gps_driver.msg import Customrtk  #making msg discoverable
 
 #File paths and topic
 HERE      = Path(__file__).resolve().parent
